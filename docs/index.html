@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloatCode: a code editor that floats over your book</title>
+<meta name="description" content="FloatCode is a small code editor that stays on top of your ebook, PDF or web tutorial, so you can type the examples, run them and see the output on one laptop screen.">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="24" height="24">FloatCode</a>
+    <nav class="tabs" aria-label="Manual">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="running-code.html">Running code</a>
+      <a href="repl.html">The REPL</a>
+      <a href="shortcuts.html">Shortcuts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="dl" href="https://github.com/42ForgeBe/floatcode/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Code along without switching windows.</h1>
+      <p class="lead">FloatCode is a small code editor that stays on top of your ebook, PDF or web tutorial. Type the examples, run them, and see the output, all on one laptop screen.</p>
+      <a class="dl big" href="https://github.com/42ForgeBe/floatcode/releases/latest">Download for Mac</a>
+      <p class="fine">Free and open source. For Macs with Apple silicon; on other computers you can <a href="help.html#build">build it from source</a>.</p>
+    </div>
+
+    <div class="scene">
+      <div class="book" aria-hidden="true">
+        <p class="chapter"><span>Chapter 4</span>Going round in loops</p>
+        <p>A loop runs the same lines again and again. Python’s <code>for</code> loop takes the values of a range one at a time, so the program below adds up the numbers from 1 to 5 and prints the total as it grows.</p>
+<pre>total = 0
+for n in range(1, 6):
+    total += n
+    print(f"{n}: running total is {total}")
+print("Done!")</pre>
+        <p>Type it in and run it. Then change the 6 to 11 and run it again. What is the total now?</p>
+        <p>Notice that <code>range(1, 6)</code> stops before 6. Most ranges in Python leave out the last number, which is handy for counting, though it takes a little getting used to.</p>
+        <p class="folio">52</p>
+      </div>
+      <img class="window shot" src="img/run.png" width="460" height="560" alt="FloatCode floating over a page of a Python book, with the book’s loop typed in and its output underneath: running totals from 1 to 15, then Done!">
+    </div>
+  </section>
+
+  <div class="doc features">
+    <h2>It stays where you need it</h2>
+    <figure class="side">
+      <img class="shot strip" src="img/rolled-up.png" width="460" height="32" alt="FloatCode rolled up to its title bar, showing only the tab, the Run button and the window buttons">
+      <figcaption>Rolled up with <kbd>⌘M</kbd>, FloatCode takes no more room than a tab bar.</figcaption>
+    </figure>
+    <p>FloatCode stays on top of every other window, including apps in full screen, such as Books or a full-screen browser. When you click away to read, it fades a little so you can see the page behind it; point at it or click it and it comes back.</p>
+    <p>When you need the whole page, press <kbd>⌘M</kbd> to roll it up to its title bar, and <kbd>⌘M</kbd> again to bring it back. <kbd>⌃⇧Space</kbd> hides it, or shows it again, from any app.</p>
+
+    <h2>It runs your code</h2>
+    <figure class="side">
+      <img class="shot" src="img/error.png" width="460" height="560" alt="A Python program that adds a string to two numbers, and the TypeError it causes, with “line 2” underlined as a link">
+      <figcaption>Python can’t add the text <code>"4.10"</code> to numbers. The “line 2” in the error is a link to that line.</figcaption>
+    </figure>
+    <p>Press <kbd>⌘↵</kbd> and the output appears under your code. If the program asks a question, a box appears for your answer. When something goes wrong, the line number in the error message is a link to that line.</p>
+    <p>FloatCode runs Python, JavaScript, TypeScript, Go, Rust, C, C++, Java, Kotlin, Swift, Ruby, PHP, Lua, Perl, R, Elixir, Haskell, Clojure, Scala, shell scripts, PowerShell and SQL, with the tools already on your computer. HTML opens in a preview window that stays on top as well.</p>
+    <p><a href="running-code.html">More about running code</a></p>
+
+    <h2>It has a REPL for trying things out</h2>
+    <figure class="side">
+      <img class="shot" src="img/repl.png" width="460" height="560" alt="Clojure’s REPL in FloatCode: the file defines a list of three names, the REPL shows it, then (count heroes) gives 3 and an upper-case map gives the names in capitals">
+      <figcaption>Clojure’s REPL shows the result of each form in the file, then of two more typed in the box below.</figcaption>
+    </figure>
+    <p>Press <kbd>⌘⇧↵</kbd> to start an interactive session with your file already loaded. Everything you defined is ready to use: call a function with other values, look inside a list, or try a variation before you change the code.</p>
+    <p>The REPL works for Python, JavaScript, Ruby, Elixir, Haskell, Clojure, Scala, Java, Lua and SQL.</p>
+    <p><a href="repl.html">More about the REPL</a></p>
+
+    <h2>It tells you what’s missing</h2>
+    <figure class="side">
+      <img class="shot" src="img/not-installed.png" width="460" height="560" alt="FloatCode saying Kotlin isn’t installed on this computer, with the command brew install kotlin, a Copy &amp; open Terminal button, Check again, and a link to kotlinlang.org">
+      <figcaption>Kotlin isn’t installed on this Mac, so FloatCode shows the command that installs it.</figcaption>
+    </figure>
+    <p>FloatCode doesn’t install languages; it uses the ones on your computer. The language menu shows which ones can run here, and when one is missing you get the command that installs it, with a button that copies it and opens Terminal.</p>
+
+    <h2>It keeps your work</h2>
+    <p>Every tab is kept, saved or not, along with the window’s position and size and your settings. Quit FloatCode, open it again tomorrow, and your code is where you left it.</p>
+
+    <nav class="pager" aria-label="Next page">
+      <a class="next" href="getting-started.html"><span class="label">Next</span><span>Getting started</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><div class="foot">
+    <p>FloatCode is free and open source (MIT licence), made by 42Forge. The <a href="https://github.com/42ForgeBe/floatcode">source code</a> is on GitHub, where you can also <a href="https://github.com/42ForgeBe/floatcode/issues">report a problem</a>.</p>
+  </div></div>
+</footer>
+</body>
+</html>

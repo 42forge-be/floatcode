@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running code | FloatCode manual</title>
+<meta name="description" content="How FloatCode runs your code: output, input, errors, the languages it supports, what to do when one isn’t installed, and how to change the run commands.">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="24" height="24">FloatCode</a>
+    <nav class="tabs" aria-label="Manual">
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="running-code.html" aria-current="page">Running code</a>
+      <a href="repl.html">The REPL</a>
+      <a href="shortcuts.html">Shortcuts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="dl" href="https://github.com/42ForgeBe/floatcode/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="doc">
+    <h1>Running code</h1>
+    <p class="lead">FloatCode runs your code with the languages installed on your computer, and shows the output under the editor.</p>
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#run">Run and stop</a></li>
+      <li><a href="#output">What the output shows</a></li>
+      <li><a href="#errors">Errors</a></li>
+      <li><a href="#folders">Where your code runs</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#missing">When a language isn’t installed</a></li>
+      <li><a href="#run-commands">Changing the run commands</a></li>
+      <li><a href="#shell">Your shell settings</a></li>
+    </ul>
+
+    <h2 id="run">Run and stop</h2>
+    <figure class="side">
+      <img class="shot" src="img/run.png" width="460" height="560" alt="A Python loop in FloatCode with its output: five running totals and Done!">
+      <figcaption>Above the output: the command FloatCode used, a tick because the program ended without an error, and how long it took.</figcaption>
+    </figure>
+    <p>Press <kbd>⌘↵</kbd>, or click <span class="ui">Run</span>. The output opens under the editor. Its header shows the command FloatCode used, then a ✓ and the time it took, or a ✕ and the exit code if the program failed.</p>
+    <p>Press <kbd>⌘↵</kbd> again while the program runs to start over with your latest code. <kbd>⌘.</kbd> stops it.</p>
+    <p><kbd>⌘J</kbd> shows or hides the output, and <kbd>⌘K</kbd> clears it.</p>
+
+    <h3 id="input">Programs that ask for input</h3>
+    <p>While a program runs, a box appears under the output. What you type there goes to the program when you press Return, so <code>input()</code>, <code>scanf</code>, <code>readline</code> and the like work as they would in a terminal.</p>
+
+    <h2 id="output">What the output shows</h2>
+    <p>The output shows what your program prints, and nothing else. A line such as <code>2 + 2</code> on its own works out 4 and then throws it away, so nothing appears.</p>
+    <p>If a run finishes without printing anything, FloatCode says so, names the print function for that language, and offers to open the <a href="repl.html">REPL</a>, which does show the result of everything you type.</p>
+
+    <h2 id="errors">Errors</h2>
+    <figure class="side">
+      <img class="shot" src="img/error.png" width="460" height="560" alt="A Python TypeError in the output, with line 2 underlined as a link">
+      <figcaption>Click “line 2” to put the cursor on that line.</figcaption>
+    </figure>
+    <p>Error messages appear in red. When one mentions a line of your file, the line number is underlined: click it to jump to that line in the editor.</p>
+
+    <h2 id="folders">Where your code runs</h2>
+    <p>A tab you haven’t saved runs from a temporary folder. A saved file runs from the folder it’s in, so a relative path such as <code>open("data.csv")</code> finds the files next to your code. FloatCode saves the file before each run.</p>
+
+    <h2 id="languages">Languages</h2>
+    <p>For each language, FloatCode tries these commands in order and uses the first one it finds:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Language</th><th scope="col">Runs with</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td><code>python3</code>, <code>python</code>, <code>py -3</code></td></tr>
+          <tr><td>JavaScript</td><td><code>node</code>, or the Node.js built into FloatCode</td></tr>
+          <tr><td>TypeScript</td><td><code>tsx</code>, <code>bun</code>, <code>deno</code>, <code>node</code>, or the built-in Node.js</td></tr>
+          <tr><td>Go</td><td><code>go run</code></td></tr>
+          <tr><td>Rust</td><td><code>rustc</code></td></tr>
+          <tr><td>C, C++</td><td><code>cc</code>, <code>gcc</code>, <code>clang</code>; <code>c++</code>, <code>g++</code>, <code>clang++</code></td></tr>
+          <tr><td>Java</td><td><code>java</code>, straight from the source file</td></tr>
+          <tr><td>Kotlin</td><td><code>kotlinc</code>, then <code>java</code></td></tr>
+          <tr><td>Swift</td><td><code>swift</code></td></tr>
+          <tr><td>Scala</td><td><code>scala run</code> (Scala 3.5 or later), <code>scala-cli run</code></td></tr>
+          <tr><td>Clojure</td><td><code>clojure -M</code>, <code>clj -M</code>, <code>bb</code></td></tr>
+          <tr><td>Elixir</td><td><code>elixir</code></td></tr>
+          <tr><td>Haskell</td><td><code>runghc</code>, <code>runhaskell</code>, <code>stack runghc</code></td></tr>
+          <tr><td>Ruby, PHP, Lua, Perl, R</td><td><code>ruby</code>, <code>php</code>, <code>lua</code>, <code>perl</code>, <code>Rscript</code></td></tr>
+          <tr><td>Shell, PowerShell</td><td><code>bash</code> or <code>sh</code>; <code>pwsh</code> or <code>powershell</code></td></tr>
+          <tr><td>SQL</td><td><code>sqlite3</code></td></tr>
+          <tr><td>HTML</td><td>a preview window</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>CSS, JSON, Markdown and plain text have syntax highlighting but nothing to run.</p>
+
+    <h3>Good to know</h3>
+    <ul>
+      <li><strong>JavaScript</strong> always runs: if Node.js isn’t installed, FloatCode uses its own copy.</li>
+      <li><strong>TypeScript</strong> runs with tsx, Bun or Deno if you have one. Otherwise Node.js removes the types and runs the rest, so type errors aren’t reported.</li>
+      <li><strong>Java</strong> runs a single file directly, with no separate compile step. The first class in the file needs a <code>main</code> method.</li>
+      <li><strong>Kotlin</strong> is compiled before it runs, which takes a few seconds, and needs Java as well.</li>
+      <li><strong>Scala</strong> code with an <code>@main</code> method or a <code>def main</code> runs as a program. Anything else runs as a script, so a top-level <code>println(...)</code> works.</li>
+      <li><strong>SQL</strong> runs in a new, empty in-memory database each time. Create your tables at the top of the file.</li>
+      <li><strong>HTML</strong> opens in a preview window that stays on top too. Run again to refresh it.</li>
+    </ul>
+
+    <h2 id="missing">When a language isn’t installed</h2>
+    <figure class="side">
+      <img class="shot" src="img/not-installed.png" width="460" height="560" alt="FloatCode saying Kotlin isn’t installed, with the install command, Copy &amp; open Terminal, Check again, Installed elsewhere? and a link to kotlinlang.org">
+      <figcaption>The help for a missing language. At the bottom, <span class="ui">⚠ not installed</span> sits next to the language menu.</figcaption>
+    </figure>
+    <p>FloatCode doesn’t come with compilers or interpreters, apart from Node.js, so what runs depends on the computer. The language menu at the bottom left sorts the languages into <span class="ui">Ready to run</span>, <span class="ui">Not installed on this computer</span> and <span class="ui">Editing only</span>. When the language of a tab is missing, <span class="ui">⚠ not installed</span> appears next to the menu and the Run button is greyed out.</p>
+    <p>Run it anyway, or click the warning, to see how to get it:</p>
+    <ul>
+      <li>the command that installs it on your system: Homebrew on a Mac that has it, <code>winget</code> on Windows, <code>apt</code> on Debian and Ubuntu;</li>
+      <li><span class="ui">Copy &amp; open Terminal</span>, which copies that command and opens a Terminal window to paste it into;</li>
+      <li>a link to the language’s website;</li>
+      <li><span class="ui">Check again</span>, to look again once it’s installed;</li>
+      <li><span class="ui">Installed elsewhere?</span>, which opens the <a href="#run-commands">run commands</a> so you can give the full path to it.</li>
+    </ul>
+    <p>C, C++, Swift and Python can also come from Apple’s Command Line Tools. When one of those is missing, FloatCode offers to start Apple’s installer for you.</p>
+    <p>FloatCode looks again by itself whenever its window comes back into focus, so after installing something in Terminal you don’t need to do anything else.</p>
+    <figure class="side">
+      <img class="shot" src="img/languages.png" width="460" height="560" alt="The Languages on this computer panel: 21 of 23 languages can run here; Kotlin and R are not installed, each with a How to get it link; the ready languages are listed with their command, and REPL where there is one">
+      <figcaption><span class="ui">⋯ → Languages on this computer…</span> lists each language with its command, and which have a REPL.</figcaption>
+    </figure>
+    <p>To see the whole picture, choose <span class="ui">Languages on this computer…</span> under <span class="ui">⋯</span>. It lists what’s missing, with a link to how to get each one, and every language that’s ready, with the command it uses.</p>
+    <p>macOS has stand-in <code>python3</code>, <code>cc</code>, <code>swift</code> and <code>java</code> commands that only ask you to install the real ones. FloatCode looks behind them, so those languages count as installed only once the real tools are there.</p>
+
+    <h2 id="run-commands">Changing the run commands</h2>
+    <p>Choose <span class="ui">Edit run commands…</span> under <span class="ui">⋯</span>. It opens <code>runners.json</code>, the list of commands FloatCode tries for each language. Edit it and save, and the next run uses your version.</p>
+    <p>Each language has a <code>run</code> list and, if it has a REPL, a <code>repl</code> list. FloatCode tries the commands in order. For example, to use a particular Python:</p>
+<pre><code>{
+  "python": {
+    "run": ["/opt/homebrew/bin/python3.13 -u {file}"],
+    "repl": ["/opt/homebrew/bin/python3.13 -q -u -i {file}"]
+  }
+}</code></pre>
+    <p>A language you leave out keeps its usual commands, and so does a <code>run</code> or <code>repl</code> list you leave out. A plain list is short for a <code>run</code> list: <code>"lua": ["luajit {file}"]</code>.</p>
+    <p>These placeholders are filled in when the command runs:</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td><code>{file}</code></td><td>your source file</td></tr>
+          <tr><td><code>{exe}</code></td><td>where a compiled program goes</td></tr>
+          <tr><td><code>{dir}</code></td><td>the folder the code runs in</td></tr>
+          <tr><td><code>{electron-node}</code></td><td>the Node.js built into FloatCode</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>To go back to the usual commands, delete <code>runners.json</code>; <a href="help.html#files">Where FloatCode keeps its files</a> says where it is.</p>
+
+    <h2 id="shell">Your shell settings</h2>
+    <p>Apps opened from the Finder or the Dock don’t normally see the settings in your shell profile, so they miss tools installed with Homebrew, nvm, pyenv or conda. FloatCode reads them from your login shell, as Terminal would: <code>PATH</code>, and also <code>JAVA_HOME</code> (so Java, Kotlin, Scala and Clojure use the same Java as your terminal), <code>GOROOT</code>, <code>GOPATH</code>, <code>CARGO_HOME</code> and <code>RUSTUP_HOME</code>.</p>
+    <p>After you change your shell profile, click <span class="ui">Check again</span> in the languages panel to read it again.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="getting-started.html"><span class="label">Previous</span><span>Getting started</span></a>
+      <a class="next" href="repl.html"><span class="label">Next</span><span>The REPL</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><div class="foot">
+    <p>FloatCode is free and open source (MIT licence), made by 42Forge. The <a href="https://github.com/42ForgeBe/floatcode">source code</a> is on GitHub, where you can also <a href="https://github.com/42ForgeBe/floatcode/issues">report a problem</a>.</p>
+  </div></div>
+</footer>
+</body>
+</html>

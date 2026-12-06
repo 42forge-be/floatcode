@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The REPL | FloatCode manual</title>
+<meta name="description" content="FloatCode’s REPL mode starts an interactive session with your file already loaded, for Python, JavaScript, Ruby, Elixir, Haskell, Clojure, Scala, Java, Lua and SQL.">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="24" height="24">FloatCode</a>
+    <nav class="tabs" aria-label="Manual">
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="running-code.html">Running code</a>
+      <a href="repl.html" aria-current="page">The REPL</a>
+      <a href="shortcuts.html">Shortcuts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="dl" href="https://github.com/42ForgeBe/floatcode/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="doc">
+    <h1>The REPL</h1>
+    <p class="lead">A REPL runs code one piece at a time and shows the result of each. FloatCode starts one with your file already loaded, so you can try out the functions and values you just wrote.</p>
+
+    <h2 id="start">Starting it</h2>
+    <figure class="side">
+      <img class="shot" src="img/repl.png" width="460" height="560" alt="Clojure’s REPL in FloatCode with heroes.clj loaded: the list of three names, then (count heroes) giving 3, then an upper-case map giving the names in capitals; below it the input box">
+      <figcaption>The file’s forms and their results come first. Then <code>(count heroes)</code> and a <code>map</code> were typed into the box at the bottom.</figcaption>
+    </figure>
+    <p>Press <kbd>⌘⇧↵</kbd>, or click the <span class="ui">&gt;_</span> button in the title bar. FloatCode starts the language’s REPL, loads your file into it, and shows the REPL’s prompt in the output.</p>
+    <p>Changed your code? Press <kbd>⌘⇧↵</kbd> again to restart the REPL with the latest version. <kbd>⌘.</kbd> stops it.</p>
+
+    <h2 id="sending">Sending code</h2>
+    <p>Type in the box under the output:</p>
+    <ul>
+      <li>Return sends what you typed;</li>
+      <li><kbd>⇧↵</kbd> starts a new line, for code that spans several;</li>
+      <li><kbd>↑</kbd> and <kbd>↓</kbd> bring back what you sent before.</li>
+    </ul>
+    <p>You can also send code from the editor. <kbd>⇧↵</kbd> there sends the line the cursor is on and moves to the next one, so you can step through a file line by line. Select some code first to send all of it at once.</p>
+
+    <h2 id="languages">Languages with a REPL</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Language</th><th scope="col">REPL</th><th scope="col">Good to know</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td><code>python3 -i</code></td><td>Blank lines inside a function or loop don’t cut it short: FloatCode tidies blocks before sending them.</td></tr>
+          <tr><td>JavaScript</td><td>Node.js</td><td>Your top-level <code>const</code>, <code>let</code> and functions stay available.</td></tr>
+          <tr><td>Ruby</td><td><code>irb</code></td><td>Your top-level local variables stay available.</td></tr>
+          <tr><td>Elixir</td><td><code>iex</code></td><td>Help such as <code>h Enum.map</code> prints as usual.</td></tr>
+          <tr><td>Haskell</td><td><code>ghci</code></td><td>Code over several lines is wrapped in <code>:{</code> and <code>:}</code> for you.</td></tr>
+          <tr><td>Clojure</td><td><code>clojure -M -r</code></td><td>Your file’s forms are entered as if you typed them, so each result is shown.</td></tr>
+          <tr><td>Scala</td><td><code>scala repl</code></td><td>Your file is brought in with <code>:load</code>.</td></tr>
+          <tr><td>Java</td><td><code>jshell</code></td><td></td></tr>
+          <tr><td>Lua</td><td><code>lua -i</code></td><td></td></tr>
+          <tr><td>SQL</td><td><code>sqlite3</code></td><td>Your file runs first, which is handy for creating tables and filling them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For the other languages, the <span class="ui">&gt;_</span> button doesn’t appear.</p>
+
+    <h2 id="limits">Limits</h2>
+    <p>The REPL runs through a pipe rather than a full terminal, so there’s no tab completion and no colour. The input box keeps its own history instead.</p>
+    <p>Scala’s REPL ignores anything that arrives while it’s busy, and anything after the first statement of a multi-line paste. FloatCode works around that: it waits for the <code>scala&gt;</code> prompt before sending each piece, and sends code over several lines as a small file. Nothing you send gets lost, and each piece appears after its own prompt.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="running-code.html"><span class="label">Previous</span><span>Running code</span></a>
+      <a class="next" href="shortcuts.html"><span class="label">Next</span><span>Shortcuts</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><div class="foot">
+    <p>FloatCode is free and open source (MIT licence), made by 42Forge. The <a href="https://github.com/42ForgeBe/floatcode">source code</a> is on GitHub, where you can also <a href="https://github.com/42ForgeBe/floatcode/issues">report a problem</a>.</p>
+  </div></div>
+</footer>
+</body>
+</html>

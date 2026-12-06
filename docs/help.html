@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help | FloatCode manual</title>
+<meta name="description" content="Answers for when FloatCode won’t open, shows no output, can’t find a language, or goes missing; where it keeps its files; and how to build it from source.">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="24" height="24">FloatCode</a>
+    <nav class="tabs" aria-label="Manual">
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="running-code.html">Running code</a>
+      <a href="repl.html">The REPL</a>
+      <a href="shortcuts.html">Shortcuts</a>
+      <a href="help.html" aria-current="page">Help</a>
+    </nav>
+    <a class="dl" href="https://github.com/42ForgeBe/floatcode/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="doc">
+    <h1>Help</h1>
+    <p class="lead">Answers for when something doesn’t work the way you expect.</p>
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#cant-open">macOS says FloatCode can’t be opened</a></li>
+      <li><a href="#no-output">I ran my code and nothing appeared</a></li>
+      <li><a href="#not-found">A language shows as not installed, but it is</a></li>
+      <li><a href="#java">Java, Scala or Clojure uses the wrong Java</a></li>
+      <li><a href="#gone">FloatCode has disappeared</a></li>
+      <li><a href="#stuck">My program doesn’t stop</a></li>
+      <li><a href="#files">Where FloatCode keeps its files</a></li>
+      <li><a href="#uninstall">Removing FloatCode</a></li>
+      <li><a href="#build">Building from source</a></li>
+      <li><a href="#report">Reporting a problem</a></li>
+    </ul>
+
+    <h2 id="cant-open">macOS says FloatCode can’t be opened</h2>
+    <p>FloatCode isn’t notarized by Apple yet, so macOS stops it the first time. Click <span class="ui">Done</span>, then go to <span class="ui">System Settings → Privacy &amp; Security</span> and click <span class="ui">Open Anyway</span> next to the message about FloatCode. <a href="getting-started.html#install">Install</a> has the steps in full.</p>
+    <p>Or run this in Terminal, then open FloatCode again:</p>
+    <pre><code>xattr -dr com.apple.quarantine /Applications/FloatCode.app</code></pre>
+
+    <h2 id="no-output">I ran my code and nothing appeared</h2>
+    <p>The output shows only what your program prints. Code such as <code>x * 2</code> or <code>(count names)</code> on a line of its own works out a value and then drops it. Print it (<code>print(x * 2)</code>, <code>(println (count names))</code>), or use the <a href="repl.html">REPL</a>, which shows the result of everything. When a run prints nothing, FloatCode says so and offers to open the REPL for you.</p>
+    <p>If the program is still running, it may be waiting for input: look for the box under the output, type your answer and press Return.</p>
+
+    <h2 id="not-found">A language shows as not installed, but it is</h2>
+    <p>FloatCode reads <code>PATH</code> from your login shell, so it finds what Terminal finds. If you installed the language a moment ago, or changed your shell profile, click <span class="ui">Check again</span>.</p>
+    <p>If Terminal can’t find it either, the folder it’s in isn’t on your <code>PATH</code>. Add it in your shell profile (<code>~/.zprofile</code> or <code>~/.zshrc</code> for zsh), or give FloatCode the full path: click <span class="ui">Installed elsewhere?</span>, or choose <span class="ui">⋯ → Edit run commands…</span>, and see <a href="running-code.html#run-commands">Changing the run commands</a>.</p>
+
+    <h2 id="java">Java, Scala or Clojure uses the wrong Java</h2>
+    <p>FloatCode uses the <code>JAVA_HOME</code> from your login shell, just as Terminal does. Set it in your shell profile, for example:</p>
+    <pre><code>export JAVA_HOME=$(/usr/libexec/java_home -v 21)</code></pre>
+    <p>then click <span class="ui">Check again</span> in the languages panel. Without <code>JAVA_HOME</code>, <code>java</code> on a Mac picks the newest version installed.</p>
+
+    <h2 id="gone">FloatCode has disappeared</h2>
+    <ul>
+      <li>It may be hidden: press <kbd>⌃⇧Space</kbd> to bring it back.</li>
+      <li>It may be rolled up to its title bar: press <kbd>⌘M</kbd> to unroll it.</li>
+      <li>If there’s no Dock icon, that’s because <span class="ui">Float over full-screen apps</span> is on (macOS only allows floating over full-screen apps without one). Click FloatCode’s icon in the menu bar for <span class="ui">Show / Hide FloatCode</span> and <span class="ui">Quit FloatCode</span>, or turn the setting off under <span class="ui">⋯</span> to get the Dock icon back.</li>
+    </ul>
+
+    <h2 id="stuck">My program doesn’t stop</h2>
+    <p>Press <kbd>⌘.</kbd> or click <span class="ui">Stop</span>. A loop that never ends keeps running until you do; pressing <kbd>⌘↵</kbd> also stops it and runs your code again.</p>
+
+    <h2 id="files">Where FloatCode keeps its files</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>Mac</td><td><code>~/Library/Application Support/FloatCode</code></td></tr>
+          <tr><td>Windows</td><td><code>%APPDATA%\FloatCode</code></td></tr>
+          <tr><td>Linux</td><td><code>~/.config/FloatCode</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In that folder, <code>session.json</code> holds your tabs and their code, and <code>prefs.json</code> holds your settings and where the window was. <code>runners.json</code> appears once you choose <span class="ui">Edit run commands…</span>; delete it to go back to the usual commands.</p>
+
+    <h2 id="uninstall">Removing FloatCode</h2>
+    <p>Quit FloatCode and drag it from Applications to the Bin. To remove your tabs and settings too, delete the folder above.</p>
+
+    <h2 id="build">Building from source</h2>
+    <p>On an Intel Mac, or on Windows or Linux, build FloatCode yourself. You need <a href="https://nodejs.org/">Node.js</a> 18 or later and git.</p>
+<pre><code>git clone https://github.com/42ForgeBe/floatcode.git
+cd floatcode
+npm install
+npm start</code></pre>
+    <p><code>npm start</code> runs FloatCode straight from the source. To make an app you can install:</p>
+<pre><code>npm run dist:mac              # Mac with Apple silicon
+npm run dist:mac -- --x64     # Intel Mac
+npm run dist:win              # Windows installer, best built on Windows
+npm run dist:linux            # AppImage and .deb</code></pre>
+    <p>The result is in the <code>release</code> folder. The Windows and Linux versions use the same code, but haven’t been tested on those systems yet.</p>
+
+    <h2 id="report">Reporting a problem</h2>
+    <p>Open an issue on <a href="https://github.com/42ForgeBe/floatcode/issues">GitHub</a>. Say which language and which computer you’re using, and what you expected to see. The command shown at the top of the output helps too.</p>
+
+    <nav class="pager" aria-label="Previous page">
+      <a href="shortcuts.html"><span class="label">Previous</span><span>Shortcuts</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><div class="foot">
+    <p>FloatCode is free and open source (MIT licence), made by 42Forge. The <a href="https://github.com/42ForgeBe/floatcode">source code</a> is on GitHub, where you can also <a href="https://github.com/42ForgeBe/floatcode/issues">report a problem</a>.</p>
+  </div></div>
+</footer>
+</body>
+</html>

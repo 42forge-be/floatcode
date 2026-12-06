@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | FloatCode manual</title>
+<meta name="description" content="Install FloatCode on your Mac, run your first program, and set the window up the way you like it.">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="24" height="24">FloatCode</a>
+    <nav class="tabs" aria-label="Manual">
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html" aria-current="page">Getting started</a>
+      <a href="running-code.html">Running code</a>
+      <a href="repl.html">The REPL</a>
+      <a href="shortcuts.html">Shortcuts</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a class="dl" href="https://github.com/42ForgeBe/floatcode/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="doc">
+    <h1>Getting started</h1>
+    <p class="lead">Install FloatCode, run your first program, and set the window up the way you like it.</p>
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#install">Install</a></li>
+      <li><a href="#first-program">Your first program</a></li>
+      <li><a href="#window">Placing the window</a></li>
+      <li><a href="#tabs">Tabs and files</a></li>
+      <li><a href="#settings">Settings</a></li>
+    </ul>
+
+    <h2 id="install">Install</h2>
+    <p>FloatCode runs on Macs with Apple silicon (M1 and later). It isn’t notarized by Apple yet, so macOS won’t open it the first time until you allow it.</p>
+    <ol class="steps">
+      <li>Download the <code>.dmg</code> file from the <a href="https://github.com/42ForgeBe/floatcode/releases/latest">latest release</a> on GitHub.</li>
+      <li>Open it and drag FloatCode into the Applications folder.</li>
+      <li>Open FloatCode from Applications. macOS says it can’t be opened; click <span class="ui">Done</span>.</li>
+      <li>Open <span class="ui">System Settings</span>, go to <span class="ui">Privacy &amp; Security</span> and scroll down. Next to the message about FloatCode, click <span class="ui">Open Anyway</span>, then confirm.</li>
+    </ol>
+    <p>FloatCode opens, and from then on it opens like any other app. You only need to do this once.</p>
+    <p>If you prefer Terminal, this command does the same as steps 3 and 4:</p>
+    <pre><code>xattr -dr com.apple.quarantine /Applications/FloatCode.app</code></pre>
+    <p>On an Intel Mac, or on Windows or Linux, you can <a href="help.html#build">build FloatCode from source</a>.</p>
+
+    <h2 id="first-program">Your first program</h2>
+    <figure class="side">
+      <img class="shot" src="img/input.png" width="460" height="560" alt="A two-line Python program asking for a name; the output shows the question, the answer Ada, and Nice to meet you, Ada!">
+      <figcaption>What you type into the input box appears in the output, after the program’s question.</figcaption>
+    </figure>
+    <p>The first time FloatCode opens, it has one tab, called Welcome. It lists the main shortcuts and ends with a short Python program:</p>
+<pre><code>name = input("What's your name? ")
+print(f"Hello, {name}! Happy coding.")</code></pre>
+    <p>Press <kbd>⌘↵</kbd>, or click <span class="ui">Run</span>. The program asks for your name, so a box appears under the output: type your name there and press Return.</p>
+    <p>The first time it opens, FloatCode also checks which languages this computer can run, and lists them in the output. If Python isn’t one of them, running the program shows how to get it, with a button that starts installing Apple’s Command Line Tools, which include Python.</p>
+    <p>To start something new, press <kbd>⌘N</kbd> for a new tab. Paste code into an empty tab and FloatCode picks the language for you; you can change it in the language menu at the bottom left.</p>
+
+    <h2 id="window">Placing the window</h2>
+    <figure class="side">
+      <img class="shot strip" src="img/rolled-up.png" width="460" height="32" alt="FloatCode rolled up to its title bar">
+      <figcaption>Rolled up, FloatCode keeps only its title bar on screen. <kbd>⌘M</kbd> brings the rest back.</figcaption>
+    </figure>
+    <p>Drag the empty part of the title bar to move FloatCode, and drag an edge or a corner to resize it. It can be as small as 260 by 150 points, and below 360 points wide the Run button shrinks to just its icon.</p>
+    <h3>On top</h3>
+    <p>FloatCode stays on top of other windows. The pin button in the title bar, or <kbd>⌘⇧P</kbd>, turns that off and on again.</p>
+    <p>On a Mac, FloatCode also floats over apps in full screen, such as Books or a full-screen browser. macOS only allows that for apps without a Dock icon, so while this is on (it is at first), FloatCode has no Dock icon. To bring the window back, click its icon in the menu bar or press <kbd>⌃⇧Space</kbd>. To get the Dock icon back, turn off <span class="ui">Float over full-screen apps</span> under the <span class="ui">⋯</span> button.</p>
+    <h3>Fading</h3>
+    <p>When you click another app, FloatCode fades a little so you can read what’s behind it. Point at it or click it, and it’s back to full strength. Choose how faint it gets with <span class="ui">Opacity when not in use</span> under <span class="ui">⋯</span>; at 100% it doesn’t fade at all. Fading isn’t available on Linux.</p>
+    <h3>Out of the way</h3>
+    <p><kbd>⌘M</kbd> rolls the window up to its title bar, and <kbd>⌘M</kbd> again unrolls it. <kbd>⌃⇧Space</kbd> hides FloatCode completely, and brings it back, from any app.</p>
+
+    <h2 id="tabs">Tabs and files</h2>
+    <p>Each tab is a scratch file that FloatCode keeps for you, saved or not. Quit and reopen, and your tabs, their code, the window’s position and size, and your settings are all as you left them.</p>
+    <ul>
+      <li>Double-click a scratch tab to rename it.</li>
+      <li>The language menu at the bottom left sets the language of a tab. Paste code into an empty tab and it’s picked for you.</li>
+      <li><kbd>⌘O</kbd> opens a file, <kbd>⌘S</kbd> saves the tab (the first time, it asks where), and <kbd>⌘⇧S</kbd> saves it under another name.</li>
+      <li>Drag files onto the window to open them, or drag code straight from a web page into the editor.</li>
+      <li><kbd>⌘W</kbd> or a middle-click closes a tab, and <kbd>⌘⇧T</kbd> reopens the last one you closed.</li>
+      <li><kbd>⌘1</kbd> to <kbd>⌘9</kbd> jump to a tab, and <kbd>⌃Tab</kbd> goes to the next one.</li>
+    </ul>
+
+    <h2 id="settings">Settings</h2>
+    <figure class="side">
+      <img class="shot" src="img/settings.png" width="460" height="560" alt="The menu under the ⋯ button: opacity slider, font size, dark or light theme, word wrap, keep on top, float over full-screen apps, file commands and a list of shortcuts">
+      <figcaption>Everything is under the <span class="ui">⋯</span> button, with a list of the main shortcuts at the bottom.</figcaption>
+    </figure>
+    <p>Settings live under the <span class="ui">⋯</span> button in the title bar:</p>
+    <ul>
+      <li><span class="ui">Opacity when not in use</span>: how faint the window gets when you click away.</li>
+      <li><span class="ui">Font size</span>: also <kbd>⌘=</kbd>, <kbd>⌘-</kbd> and <kbd>⌘0</kbd>.</li>
+      <li><span class="ui">Theme</span>: dark or light.</li>
+      <li><span class="ui">Word wrap</span>: wrap long lines instead of scrolling sideways.</li>
+      <li><span class="ui">Keep on top</span>: the same as the pin button.</li>
+      <li><span class="ui">Float over full-screen apps</span> (Mac only): see <a href="#window">Placing the window</a>.</li>
+    </ul>
+    <p>The same menu has <span class="ui">Open file…</span>, <span class="ui">Save as…</span>, <span class="ui">Languages on this computer…</span>, <span class="ui">Edit run commands…</span> and <span class="ui">About FloatCode</span>.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="index.html"><span class="label">Previous</span><span>Overview</span></a>
+      <a class="next" href="running-code.html"><span class="label">Next</span><span>Running code</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><div class="foot">
+    <p>FloatCode is free and open source (MIT licence), made by 42Forge. The <a href="https://github.com/42ForgeBe/floatcode">source code</a> is on GitHub, where you can also <a href="https://github.com/42ForgeBe/floatcode/issues">report a problem</a>.</p>
+  </div></div>
+</footer>
+</body>
+</html>

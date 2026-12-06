@@ -1,0 +1,287 @@
+/* FloatCode manual.
+   The pages are set like a book page; screenshots of the app float in the right margin,
+   the way FloatCode floats over a book. No web fonts, no scripts, no outside requests. */
+
+:root {
+  --page: #f3f5f6;
+  --sheet: #ffffff;
+  --ink: #22262d;
+  --ink-2: #5d6470;
+  --rule: #d5dae0;
+  --tint: #e7ebef;
+  --link: #245bc4;
+
+  --app-bg: #1b1d23;
+  --app-chrome: #15171c;
+  --app-raised: #262a33;
+  --app-border: #2d313a;
+  --app-text: #cdd1d9;
+  --app-dim: #8a91a0;
+  --app-accent: #61afef;
+  --run: #3fb27f;
+  --run-hover: #4cc08c;
+  --run-text: #0d1a14;
+  --note: #d9b25f;
+  --note-bg: #fbf5e6;
+
+  --serif: "Iowan Old Style", "Charter", "Sitka Text", "Bitstream Charter", Georgia, serif;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --col: 640px;   /* the reading column */
+  --fig: 400px;   /* a figure in the margin */
+  --gap: 52px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 19px/1.6 var(--serif);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 20;
+  background: var(--sheet); color: var(--ink); padding: 8px 14px; border-radius: 6px;
+  font: 15px var(--ui);
+}
+.skip:focus { top: 10px; }
+
+/* ---------- the top bar: FloatCode's own tab strip ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--app-chrome);
+  color: var(--app-text);
+  border-bottom: 1px solid #000;
+  font: 14px/1 var(--ui);
+}
+.bar-in {
+  max-width: 1140px; margin: 0 auto; padding: 0 24px;
+  height: 52px; display: flex; align-items: center; gap: 22px;
+}
+.brand {
+  display: flex; align-items: center; gap: 9px; flex: none;
+  color: #fff; text-decoration: none; font-size: 15px; font-weight: 600;
+}
+.brand img { width: 24px; height: 24px; }
+.tabs { flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  color: var(--app-dim); text-decoration: none; white-space: nowrap;
+  padding: 8px 12px; border-radius: 6px; border: 1px solid transparent;
+}
+.tabs a:hover { color: var(--app-text); background: rgba(255, 255, 255, .04); }
+.tabs a[aria-current="page"] { color: var(--app-text); background: var(--app-raised); border-color: var(--app-border); }
+.bar :focus-visible { outline-color: var(--app-accent); }
+
+.dl {
+  display: inline-block; flex: none;
+  background: var(--run); color: var(--run-text);
+  font: 600 14px/1 var(--ui); text-decoration: none; white-space: nowrap;
+  padding: 10px 15px; border-radius: 6px;
+}
+.dl:hover { background: var(--run-hover); }
+.dl.big { font-size: 17px; padding: 14px 22px; border-radius: 8px; }
+
+/* ---------- page ---------- */
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+main { padding: 64px 0 24px; }
+.doc { max-width: var(--col); }
+.doc::after { content: ""; display: table; clear: both; }
+
+h1, h2, h3 { font-weight: 400; color: var(--ink); text-wrap: balance; }
+h1 { font-size: 46px; line-height: 1.1; margin: 0 0 .45em; letter-spacing: -.01em; }
+h2 { font-size: 30px; line-height: 1.2; margin: 2.1em 0 .55em; }
+h3 { font-size: 21px; line-height: 1.3; margin: 1.8em 0 .4em; font-weight: 600; }
+h2 + h3 { margin-top: .6em; }
+p, ul, ol, dl, pre, table, .note { margin: 0 0 1em; }
+.lead { font-size: 22px; line-height: 1.5; color: var(--ink-2); margin-bottom: 1.6em; }
+ul, ol { padding-left: 1.3em; }
+li { margin: .3em 0; }
+li::marker { color: var(--ink-2); }
+strong { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 3em 0; }
+
+code {
+  font: .82em var(--mono);
+  background: var(--tint); border-radius: 4px; padding: .12em .35em;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--app-bg); color: var(--app-text);
+  font: 14.5px/1.6 var(--mono);
+  padding: 14px 18px; border-radius: 8px; overflow-x: auto;
+}
+pre code { font: inherit; background: none; padding: 0; overflow-wrap: normal; }
+kbd {
+  font: .8em/1 var(--ui); white-space: nowrap;
+  display: inline-block; padding: .28em .45em .24em;
+  background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px;
+  vertical-align: .08em;
+}
+.ui { font-family: var(--ui); font-size: .84em; font-weight: 500; } /* a button or menu name in the app */
+
+/* The yellow-bordered card the app itself uses for help. */
+.note {
+  border: 1px solid var(--note); background: var(--note-bg);
+  border-radius: 8px; padding: .8em 1.1em; font-size: 17px;
+}
+.note p:last-child { margin-bottom: 0; }
+
+.toc {
+  font: 15px/1.5 var(--ui);
+  columns: 2; column-gap: 32px;
+  padding: 0; margin: -.6em 0 2.4em; list-style: none;
+}
+.toc li { margin: 0 0 .35em; break-inside: avoid; }
+
+ol.steps { padding-left: 0; list-style: none; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 2.1em; margin: .7em 0; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: .15em;
+  width: 1.5em; height: 1.5em; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: var(--page);
+  font: 600 13px/1 var(--ui);
+}
+
+/* tables of commands and keys */
+.table-wrap { overflow-x: auto; margin: 0 0 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.45; }
+th {
+  font: 600 13px/1.3 var(--ui); color: var(--ink-2); text-align: left;
+  padding: 0 14px 8px 0; border-bottom: 1px solid var(--ink-2);
+}
+td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.keys td:nth-child(-n+2) { white-space: nowrap; width: 1%; }
+table code { font-size: .86em; }
+
+/* ---------- figures: app windows in the margin ---------- */
+figure { margin: 0; }
+.shot {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 2px 4px rgba(15, 18, 25, .18), 0 18px 40px -12px rgba(15, 18, 25, .42);
+}
+.shot.strip { border-radius: 8px; }
+figcaption { font: 14px/1.45 var(--ui); color: var(--ink-2); margin-top: 12px; }
+.doc > figure.side {
+  float: right; clear: right;
+  width: var(--fig);
+  margin: .35em calc(-1 * (var(--fig) + var(--gap))) 1.6em 0;
+}
+.doc > figure.wide { margin: 1.8em 0; }
+.doc > h2 { clear: right; }
+
+/* ---------- next / previous ---------- */
+.pager {
+  display: flex; justify-content: space-between; gap: 24px;
+  margin-top: 4em; padding-top: 1.1em; border-top: 1px solid var(--rule);
+  font: 15px/1.4 var(--ui);
+}
+.pager a { text-decoration: none; display: block; font-size: 17px; }
+.pager a:hover span:last-child { text-decoration: underline; }
+.pager span { display: block; }
+.pager .label { color: var(--ink-2); font-size: 13px; margin-bottom: 2px; }
+.pager .next { margin-left: auto; text-align: right; }
+
+footer { margin-top: 56px; }
+.foot {
+  padding: 26px 0 44px; border-top: 1px solid var(--rule);
+  font: 14px/1.6 var(--ui); color: var(--ink-2); max-width: var(--col);
+}
+.foot p { margin: 0; }
+
+/* ---------- front page ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 64px; align-items: center;
+  padding: 24px 0 40px;
+}
+.hero h1 { font-size: clamp(40px, 5.2vw, 62px); line-height: 1.04; margin-bottom: .4em; letter-spacing: -.015em; }
+.hero .lead { margin-bottom: 1.3em; }
+.hero .fine { font: 14px/1.5 var(--ui); color: var(--ink-2); margin-top: 1.1em; max-width: 34em; }
+
+/* A page of a programming book, with the FloatCode window floating over it. */
+.scene { position: relative; padding-bottom: 28px; }
+.book {
+  width: 80%;
+  background: var(--sheet);
+  padding: 34px 40px 40px;
+  font-size: 15px; line-height: 1.55;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(30, 36, 46, .06), 0 1px 2px rgba(30, 36, 46, .06), 0 24px 48px -30px rgba(30, 36, 46, .35);
+}
+.book .chapter { font-size: 24px; line-height: 1.2; margin: 0 0 .9em; }
+.book .chapter span { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: .5em; letter-spacing: .02em; }
+.book p { margin: 0 0 .8em; hyphens: auto; }
+.book p + p { text-indent: 1.4em; margin-top: -.8em; }
+.book pre {
+  background: none; color: var(--ink); padding: .2em 0 .2em 1.4em;
+  font-size: 12px; line-height: 1.6; border-radius: 0; margin: .2em 0 1em;
+  border-left: 2px solid var(--rule); overflow: hidden;
+}
+.book .folio { font-size: 12px; color: var(--ink-2); text-align: center; margin: 1.6em 0 0; }
+.scene .window {
+  position: absolute; right: 0; top: 64px;
+  width: 54%;
+  --win-opacity: .92;  /* a little see-through, like FloatCode when you click away */
+  opacity: var(--win-opacity);
+  transition: opacity .2s ease;
+}
+.scene .window:hover { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene .window { animation: float-in .8s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
+}
+@keyframes float-in {
+  from { opacity: 0; transform: translate(28px, 10px); }
+  to { opacity: var(--win-opacity); transform: none; }
+}
+
+.features h2 { margin-top: 2.4em; }
+.features > h2:first-child { margin-top: .5em; }
+
+/* ---------- narrower screens ---------- */
+@media (min-width: 641px) {
+  td:first-child { white-space: nowrap; }
+}
+@media (max-width: 1139px) {
+  .doc { max-width: 680px; }
+  .doc > figure.side { float: none; width: auto; max-width: 440px; margin: 1.6em 0 2em; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 0; }
+  .scene { max-width: 620px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  html { scroll-padding-top: 16px; }
+  .bar { position: static; }
+  .bar-in { height: auto; flex-wrap: wrap; padding: 10px 16px 0; gap: 10px 16px; }
+  .brand { order: 1; }
+  .bar .dl { order: 2; margin-left: auto; }
+  .tabs { order: 3; flex-basis: 100%; flex-wrap: wrap; overflow: visible; margin: 0 -10px; padding: 0 0 8px; gap: 2px; }
+  .tabs a { padding: 7px 10px; }
+  .wrap { padding: 0 18px; }
+  main { padding-top: 36px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 26px; }
+  .lead { font-size: 20px; }
+  .toc { columns: 1; }
+  .book { width: 88%; padding: 22px 22px 26px; font-size: 13.5px; }
+  .book .chapter { font-size: 20px; }
+  .book pre { font-size: 10.5px; padding-left: .9em; }
+  .scene .window { width: 58%; top: 64px; --win-opacity: 1; }
+  pre { font-size: 13px; }
+  table { font-size: 16px; }
+}

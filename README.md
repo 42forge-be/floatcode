@@ -5,6 +5,8 @@
 A tiny code editor that floats on top of whatever you're reading — an ebook, a PDF, a web
 tutorial — so you can code along on a single laptop screen.
 
+**[Read the manual](https://42forgebe.github.io/floatcode/)** for installing, running code, the REPL, shortcuts and help.
+
 <img src="docs/screenshot.png" alt="FloatCode running a Python program that asks for your name" width="420">
 
 - **Stays on top**, and (on macOS) also over full-screen apps such as Books or a full-screen browser.
@@ -32,6 +34,8 @@ FloatCode isn't notarized by Apple yet, so macOS stops the first launch. To open
 2. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to FloatCode.
 
 Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/FloatCode.app`
+
+The [manual](https://42forgebe.github.io/floatcode/getting-started.html) walks through this and your first program.
 
 On an Intel Mac, or on Windows or Linux, build it from source (below).
 
@@ -182,9 +186,12 @@ src/main/preload.js   the small API the UI is allowed to call
 src/renderer/         UI: index.html, style.css, app.js (CodeMirror 6, bundled by esbuild)
 scripts/smoke.js      end-to-end test: drives the real app, runs real programs, saves screenshots
 scripts/make-icons.py draws the app and menu-bar icons
+scripts/docs-shots.js makes the manual's screenshots (docs/img/)
+docs/                 the manual, published with GitHub Pages
 ```
 
 `npm run smoke` runs the end-to-end test (60 checks) in a throwaway profile without taking focus.
+`npx electron scripts/docs-shots.js` remakes the manual's screenshots the same way.
 
 ---
 
