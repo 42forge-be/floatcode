@@ -238,7 +238,8 @@ app.whenReady().then(async () => {
     check('ghci multi-line input (wrapped in :{ :})', await outHas('15'), JSON.stringify((await out()).slice(-160)));
     await stopRepl();
 
-    ok = await startRepl('(defn double-it [n] (* n 2))\n', 'clojure', 'user=>');
+    ok = await startRepl('(def names\n  ["Larry Potter" "Martin"])\nnames\n(defn double-it [n] (* n 2))\n', 'clojure', 'user=>');
+    check('clojure REPL shows each result from the file', await outHas('["Larry Potter" "Martin"]') && await outHas("#'user/double-it"), JSON.stringify((await out()).slice(-160)));
     await send('(double-it 21)');
     check('clojure REPL loads the file and evaluates', ok && await outHas('42'), JSON.stringify((await out()).slice(-80)));
     await stopRepl();

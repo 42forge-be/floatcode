@@ -126,7 +126,7 @@ already loaded, so the functions and variables you wrote are ready to use:
 | Ruby | `irb` (your top-level local variables are kept) |
 | Elixir | `iex` |
 | Haskell | `ghci` (multi-line input is wrapped in `:{ … :}` for you) |
-| Clojure | `clojure -M -i … -r` |
+| Clojure | `clojure -M -r`, with your file's forms entered as if you typed them, so each result is shown |
 | Scala | `scala repl`, with your file brought in by `:load` |
 | Java | `jshell` |
 | Lua | `lua -i` |
@@ -184,7 +184,7 @@ scripts/smoke.js      end-to-end test: drives the real app, runs real programs, 
 scripts/make-icons.py draws the app and menu-bar icons
 ```
 
-`npm run smoke` runs the end-to-end test (59 checks) in a throwaway profile without taking focus.
+`npm run smoke` runs the end-to-end test (60 checks) in a throwaway profile without taking focus.
 
 ---
 

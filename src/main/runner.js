@@ -36,7 +36,10 @@ const DEFAULT_RUNNERS = {
   clojure: {
     file: 'main.clj',
     run: ['clojure -M {file}', 'clj -M {file}', 'bb {file}'],
-    repl: ['clojure -M -i {file} -r', 'clj -M -i {file} -r'],
+    // The file is typed into the REPL rather than loaded with -i, so each form's result is shown,
+    // e.g. a bare `failed-names` prints its value, as in a tutorial.
+    repl: ['clojure -M -r', 'clj -M -r'],
+    replFeed: true,
   },
   go: { file: 'main.go', run: ['go run {file}'] },
   rust: { file: 'main.rs', run: ['rustc --edition 2021 -o {exe} {file} && {exe}'] },
@@ -435,6 +438,10 @@ function start({ tabId, runId, lang, code, filePath, title, mode = 'run' }, send
   child.stdout.on('data', push('out'));
   child.stderr.on('data', push('err'));
   child.stdin.on('error', () => {});
+  if (repl && runner.replFeed && !gate) {
+    const src = fs.readFileSync(file, 'utf8');
+    if (src.trim()) child.stdin.write(src.endsWith('\n') ? src : `${src}\n`);
+  }
   child.on('error', (e) => { push('err')(Buffer.from(String(e.message) + '\n')); });
   child.on('close', (code, signal) => {
     if (timer) clearTimeout(timer);
