@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+  <title>FloatCode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <header id="titlebar">
+    <div id="tabs" role="tablist"></div>
+    <button id="newTab" class="icon nodrag" title="New tab">
+      <svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg>
+    </button>
+    <div class="drag-fill"></div>
+    <button id="replBtn" class="icon nodrag hidden" title="Start REPL">
+      <svg viewBox="0 0 16 16"><path d="M3.5 5l3 3-3 3M8 11.5h4.5"/></svg>
+    </button>
+    <button id="runBtn" class="run nodrag" title="Run">
+      <svg class="i-run" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" class="fill"/></svg>
+      <svg class="i-stop" viewBox="0 0 16 16"><rect x="4.5" y="4.5" width="7" height="7" rx="1" class="fill"/></svg>
+      <span class="label">Run</span>
+    </button>
+    <button id="pinBtn" class="icon nodrag" title="Keep on top">
+      <svg viewBox="0 0 16 16"><path class="pin-body" d="M5.5 2.5h5M6.5 2.5v4l-2 2h7l-2-2v-4z"/><path d="M8 8.5v5"/></svg>
+    </button>
+    <button id="menuBtn" class="icon nodrag" title="Settings">
+      <svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.2" class="fill"/><circle cx="8" cy="8" r="1.2" class="fill"/><circle cx="12.5" cy="8" r="1.2" class="fill"/></svg>
+    </button>
+    <button id="shadeBtn" class="icon nodrag" title="Roll up">
+      <svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg>
+    </button>
+    <button id="closeBtn" class="icon nodrag close" title="Quit">
+      <svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <div id="editor"></div>
+    <div id="splitter" title="Drag to resize"></div>
+    <section id="output" aria-label="Output">
+      <div id="outHead">
+        <span id="outTitle">Output</span>
+        <span id="outMeta"></span>
+        <span class="flex"></span>
+        <button id="outClear" class="icon small" title="Clear output">
+          <svg viewBox="0 0 16 16"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.6 8.5h4.8l.6-8.5"/></svg>
+        </button>
+        <button id="outClose" class="icon small" title="Hide output">
+          <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+      </div>
+      <pre id="outBody"></pre>
+      <form id="stdinRow" class="hidden" autocomplete="off">
+        <span class="prompt">›</span>
+        <textarea id="stdinInput" rows="1" placeholder="Type input for your program, press Enter" spellcheck="false"></textarea>
+      </form>
+    </section>
+  </main>
+
+  <footer id="status">
+    <select id="langSelect" title="Language"></select>
+    <button id="langWarn" class="text warn hidden">not installed</button>
+    <span id="cursorPos"></span>
+    <span class="flex"></span>
+    <span id="runState"></span>
+    <button id="outToggle" class="text" title="Toggle output">Output</button>
+  </footer>
+
+  <div id="menu" class="popover hidden" role="dialog" aria-label="Settings">
+    <div class="row">
+      <label for="idleOpacity">Opacity when not in use</label>
+      <span id="idleOpacityVal" class="val"></span>
+    </div>
+    <input id="idleOpacity" type="range" min="20" max="100" step="5">
+    <div class="row">
+      <span>Font size</span>
+      <span class="stepper">
+        <button id="fontDown" class="mini">−</button><span id="fontVal"></span><button id="fontUp" class="mini">+</button>
+      </span>
+    </div>
+    <div class="row">
+      <span>Theme</span>
+      <span class="seg"><button id="themeDark">Dark</button><button id="themeLight">Light</button></span>
+    </div>
+    <label class="row check"><span>Word wrap</span><input id="wrapToggle" type="checkbox"></label>
+    <label class="row check"><span>Keep on top</span><input id="pinToggle" type="checkbox"></label>
+    <label class="row check mac-only"><span>Float over full-screen apps</span><input id="fsToggle" type="checkbox"></label>
+    <hr>
+    <button class="item" data-cmd="open">Open file…<kbd data-k="mod+O"></kbd></button>
+    <button class="item" data-cmd="saveAs">Save as…<kbd data-k="mod+shift+S"></kbd></button>
+    <button class="item" data-cmd="langs">Languages on this computer…</button>
+    <button class="item" data-cmd="runners">Edit run commands…</button>
+    <button class="item" data-cmd="about">About FloatCode</button>
+    <hr>
+    <div class="keys">
+      <div><kbd data-k="mod+Enter"></kbd>Run</div><div><kbd data-k="mod+."></kbd>Stop</div>
+      <div><kbd data-k="mod+J"></kbd>Output</div><div><kbd data-k="mod+K"></kbd>Clear output</div>
+      <div><kbd data-k="mod+N"></kbd>New tab</div><div><kbd data-k="mod+W"></kbd>Close tab</div>
+      <div><kbd data-k="mod+M"></kbd>Roll up</div><div><kbd data-k="mod+shift+P"></kbd>Pin</div>
+      <div><kbd data-k="mod+shift+Enter"></kbd>REPL</div><div><kbd data-k="shift+Enter"></kbd>Send line</div>
+      <div><kbd data-k="mod+= / -"></kbd>Zoom</div><div><kbd id="globalKey"></kbd>Show/hide</div>
+    </div>
+    <div class="brand"><span id="appVersion">FloatCode</span> · by <b>42Forge</b></div>
+  </div>
+
+  <div id="langPanel" class="popover wide hidden" role="dialog" aria-label="Languages on this computer">
+    <div class="phead">
+      <b>Languages on this computer</b>
+      <span class="flex"></span>
+      <button id="langRecheck" class="text" title="Look again, e.g. after installing something">Check again</button>
+      <button id="langPanelClose" class="icon small" title="Close">
+        <svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+      </button>
+    </div>
+    <p class="pnote">FloatCode runs your code with the tools installed on this computer.
+      <span id="langSummary"></span> JavaScript and TypeScript always work: Node.js is built in.</p>
+    <div id="langList"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="dropHint" class="hidden">Drop to open</div>
+
+  <script src="../../bundle/app.js"></script>
+</body>
+</html>
