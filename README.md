@@ -5,7 +5,7 @@
 A tiny code editor that floats on top of whatever you're reading — an ebook, a PDF, a web
 tutorial — so you can code along on a single laptop screen.
 
-**[Read the manual](https://42forgebe.github.io/floatcode/)** for installing, running code, the REPL, shortcuts and help.
+**[Read the manual](https://42forge-be.github.io/floatcode/)** for installing, running code, the REPL, shortcuts and help.
 
 <img src="docs/screenshot.png" alt="FloatCode running a Python program that asks for your name" width="420">
 
@@ -25,7 +25,7 @@ tutorial — so you can code along on a single laptop screen.
 
 ## Install (macOS, Apple silicon)
 
-Download the `.dmg` from the [latest release](https://github.com/42ForgeBe/floatcode/releases/latest),
+Download the `.dmg` from the [latest release](https://github.com/42forge-be/floatcode/releases/latest),
 open it and drag FloatCode into Applications.
 
 FloatCode isn't notarized by Apple yet, so macOS stops the first launch. To open it anyway:
@@ -35,7 +35,7 @@ FloatCode isn't notarized by Apple yet, so macOS stops the first launch. To open
 
 Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/FloatCode.app`
 
-The [manual](https://42forgebe.github.io/floatcode/getting-started.html) walks through this and your first program.
+The [manual](https://42forge-be.github.io/floatcode/getting-started.html) walks through this and your first program.
 
 On an Intel Mac, or on Windows or Linux, build it from source (below).
 

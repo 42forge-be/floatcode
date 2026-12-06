@@ -6,13 +6,13 @@
   "main": "src/main/main.js",
   "license": "MIT",
   "author": "42Forge",
-  "homepage": "https://github.com/42ForgeBe/floatcode",
+  "homepage": "https://github.com/42forge-be/floatcode",
   "repository": {
     "type": "git",
-    "url": "https://github.com/42ForgeBe/floatcode.git"
+    "url": "https://github.com/42forge-be/floatcode.git"
   },
   "bugs": {
-    "url": "https://github.com/42ForgeBe/floatcode/issues"
+    "url": "https://github.com/42forge-be/floatcode/issues"
   },
   "scripts": {
     "build:renderer": "esbuild src/renderer/app.js --bundle --minify --format=iife --target=chrome130 --outfile=bundle/app.js",
